@@ -1,2 +1,2 @@
 Welcome to the haas wiki!
-[Demo]
+[[Demo]]
