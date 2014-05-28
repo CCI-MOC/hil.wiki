@@ -34,10 +34,10 @@ This is taken, almost verbatim, from https://github.com/CCI-MOC/haas/blob/devel/
     **Logan** network_create              \<network_label\> \<group_label\>
     **Logan** network_destroy             \<network_label\>
     
-    headnode_create             \<hn_label\> \<group_label\>
-    headnode_destroy            \<hn_label\>
-    project_connect_headnode    \<hn_label\> \<project_label\>
-    project_detach_headnode     \<hn_label\> \<project_label\>
+    **Jonathan** headnode_create             <hn_label> <group_label>
+    **Jonathan** headnode_destroy            <hn_label>
+    project_connect_headnode    <hn_label> <project_label>
+    project_detach_headnode     <hn_label> <project_label>
     
     # allocate/deallocate node to a project
     **Logan** project_connect_node        \<project_label\> \<node_label\> 
