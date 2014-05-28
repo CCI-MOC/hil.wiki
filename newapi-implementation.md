@@ -62,8 +62,8 @@ show [ group | project | vm | port | nic | hnic | vlan | switch | node | user ] 
 **Logan** node_destroy                <node_label>
 node_create_nic             <node_label> <nic_label> <mac_addr>
 node_destroy_nic            <node_label> <nic_label> 
-switch_create               <switch_label> <script> <number_ports>
-switch_destroy              <switch_label> 
+**Ian** switch_create               <switch_label> <script> <number_ports>
+**Ian** switch_destroy              <switch_label> 
 nic_connect_switch          <node_label> <nic_label> <switch_label> <port>
 
 # dump all information about the system
