@@ -12,6 +12,13 @@ Don't worry about the higher level interface; just focus on getting the core log
 `-------`
 `Database (model)`
 
+# Development Tips
+
+* Much of this can be developed and tested without deploying anything, and so can be done on your own machine.
+* You need a valid `haas.cfg`. Start by copying `haas.cfg.example`, and just modify what you need (quite possibly nothing).
+* Before invoking anything else, you need to call `haas.config.load()`.
+* Before touching the database, you need to call `haas.model.init_db()`. If you want to create a new database, as opposed to using an existing one, call `init_db(create=True)`.
+
 # Functions
 This is taken, almost verbatim, from https://github.com/CCI-MOC/haas/blob/devel/docs/apidesc.md
 
