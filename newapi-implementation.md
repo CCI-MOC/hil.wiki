@@ -52,16 +52,16 @@ project deploy              <project_label>
 # networking operations on a physical node
 **Jason** node_connect_network        <node_label> <nic_label> <network_label>
 **Jason** node_detach_network         <node_label> <nic_label> 
-headnode_create_hnic        <hn_label> <hnic_label> 
-headnode_destroy_hnic       <hn_label> <hnic_label>
-headnode_connect_network    <hn_label> <hnic_label> <network>
-headnode_detach_network     <hn_label> <hnic_label> 
+**Abhi**headnode_create_hnic        <hn_label> <hnic_label> 
+**Abhi**headnode_destroy_hnic       <hn_label> <hnic_label>
+**Abhi**headnode_connect_network    <hn_label> <hnic_label> <network>
+**Abhi**headnode_detach_network     <hn_label> <hnic_label> 
 show [ group | project | vm | port | nic | hnic | vlan | switch | node | user ] <obj> 
 
 **Logan** node_create                 <node_label>
 **Logan** node_destroy                <node_label>
-node_create_nic             <node_label> <nic_label> <mac_addr>
-node_destroy_nic            <node_label> <nic_label> 
+**Abhi**node_create_nic             <node_label> <nic_label> <mac_addr>
+**Abhi**node_destroy_nic            <node_label> <nic_label> 
 **Ian** switch_create               <switch_label> <script> <number_ports>
 **Ian** switch_destroy              <switch_label> 
 nic_connect_switch          <node_label> <nic_label> <switch_label> <port>
