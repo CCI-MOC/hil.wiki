@@ -29,14 +29,14 @@ This is taken, almost verbatim, from https://github.com/CCI-MOC/haas/blob/devel/
 group_add_network           <group_label> <network_label> 
 
 **Logan** project_create              <project_label> <group_label>
-**Logan** project_destroy             <project_label>
+**Logan** project_delete             <project_label>
 
-# create and destroy logical networks
+# create and delete logical networks
 **Logan** network_create              <network_label> <group_label>
-**Logan** network_destroy             <network_label>
+**Logan** network_delete             <network_label>
 
 **Jonathan** headnode_create             <hn_label> <group_label>
-**Jonathan** headnode_destroy            <hn_label>
+**Jonathan** headnode_delete            <hn_label>
 project_connect_headnode    <hn_label> <project_label>
 project_detach_headnode     <hn_label> <project_label>
 
@@ -53,17 +53,17 @@ project deploy              <project_label>
 **Jason** node_connect_network        <node_label> <nic_label> <network_label>
 **Jason** node_detach_network         <node_label> <nic_label> 
 **Abhi**headnode_create_hnic        <hn_label> <hnic_label> 
-**Abhi**headnode_destroy_hnic       <hn_label> <hnic_label>
+**Abhi**headnode_delete_hnic       <hn_label> <hnic_label>
 **Abhi**headnode_connect_network    <hn_label> <hnic_label> <network>
 **Abhi**headnode_detach_network     <hn_label> <hnic_label> 
 show [ group | project | vm | port | nic | hnic | vlan | switch | node | user ] <obj> 
 
 **Logan** node_create                 <node_label>
-**Logan** node_destroy                <node_label>
+**Logan** node_delete                <node_label>
 **Abhi**node_create_nic             <node_label> <nic_label> <mac_addr>
-**Abhi**node_destroy_nic            <node_label> <nic_label> 
+**Abhi**node_delete_nic            <node_label> <nic_label> 
 **Ian** switch_create               <switch_label> <script> <number_ports>
-**Ian** switch_destroy              <switch_label> 
+**Ian** switch_delete              <switch_label> 
 nic_connect_switch          <node_label> <nic_label> <switch_label> <port>
 
 # dump all information about the system
