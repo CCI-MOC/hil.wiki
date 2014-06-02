@@ -64,7 +64,7 @@ show [ group | project | vm | port | nic | hnic | vlan | switch | node | user ] 
 **Abhi**node_delete_nic            <node_label> <nic_label> 
 **Ian** switch_create               <switch_label> <script> <number_ports>
 **Ian** switch_delete              <switch_label> 
-nic_connect_switch          <node_label> <nic_label> <switch_label> <port>
+**Ian** nic_connect_switch          <node_label> <nic_label> <switch_label> <port>
 
 # dump all information about the system
 show all
