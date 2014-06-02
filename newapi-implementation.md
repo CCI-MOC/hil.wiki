@@ -37,8 +37,8 @@ group_add_network           <group_label> <network_label>
 
 **Jonathan** headnode_create             <hn_label> <group_label>
 **Jonathan** headnode_delete            <hn_label>
-project_connect_headnode    <hn_label> <project_label>
-project_detach_headnode     <hn_label> <project_label>
+**Logan** project_connect_headnode    <hn_label> <project_label>
+**Logan** project_detach_headnode     <hn_label> <project_label>
 
 # allocate/deallocate node to a project
 **Logan** project_connect_node        <project_label> <node_label> 
