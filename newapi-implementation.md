@@ -56,7 +56,7 @@ project deploy              <project_label>
 **Abhi**headnode_delete_hnic       <hn_label> <hnic_label>
 **Abhi**headnode_connect_network    <hn_label> <hnic_label> <network>
 **Abhi**headnode_detach_network     <hn_label> <hnic_label> 
-show [ group | project | vm | port | nic | hnic | vlan | switch | node | user ] <obj> 
+**Logan** show [ group | project | vm | port | nic | hnic | vlan | switch | node | user ] <obj> 
 
 **Logan** node_create                 <node_label>
 **Logan** node_delete                <node_label>
