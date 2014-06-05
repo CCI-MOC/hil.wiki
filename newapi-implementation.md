@@ -47,7 +47,7 @@ group_add_network           <group_label> <network_label>
 # networking operations on a project
 **Logan** project_connect_network     <project_label> <network_label>
 **Logan** project_detach_network      <project_label> <network_label>
-project deploy              <project_label>
+**Ian** project deploy              <project_label>
 
 # networking operations on a physical node
 **Jason** node_connect_network        <node_label> <nic_label> <network_label>
