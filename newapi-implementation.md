@@ -60,7 +60,7 @@ show [ group | project | vm | port | nic | hnic | vlan | switch | node | user ] 
 
 **Logan** node_create                 <node_label>
 **Logan** node_delete                <node_label>
-**Abhi**node_create_nic             <node_label> <nic_label> <mac_addr>
+**Abhi**node_register_nic             <node_label> <nic_label> <mac_addr>
 **Abhi**node_delete_nic            <node_label> <nic_label> 
 **Ian** switch_create               <switch_label> <script> <number_ports>
 **Ian** switch_delete              <switch_label> 
