@@ -34,6 +34,9 @@ available as rpms as well, but we recommend installing them via pip (this can
 be done automatically as part of the process of installing HaaS itself), since
 this will use the versions with which HaaS is most well tested.
 
+We recommend installing the haas and it's python dependencies in the HaaS user's
+home directory.
+
 Firstly, HaaS depends on a utility library called moc-rest. It can be installed
 via:
 
@@ -41,7 +44,7 @@ via:
 
     git clone git://github.com/CCI-MOC/moc-rest
     cd moc-rest
-    sudo pip install -r requirements.txt
+    sudo python setup.py intall --user
 
 The HaaS itself can then be installed similarly:
 
@@ -49,7 +52,7 @@ The HaaS itself can then be installed similarly:
 
     git clone git://github.com/CCI-MOC/haas
     cd haas
-    sudo pip install -r requirements.txt
+    sudo python setup.py install --user
 
 **Setup**
 =================
