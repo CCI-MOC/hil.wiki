@@ -16,8 +16,8 @@ uses this interface connect headnodes to networks.
 **Installation**
 ================
 
-HaaS requires a number of packages available through the CentOS rpm
-repositories, as well as the epel repository. Epel can be enabled via:
+HaaS requires a number of packages available through the CentOS RPM
+repositories, as well as the EPEL repository. EPEL can be enabled via:
 
 ::
 
@@ -34,17 +34,14 @@ available as rpms as well, but we recommend installing them via pip (this can
 be done automatically as part of the process of installing HaaS itself), since
 this will use the versions with which HaaS is most well tested.
 
-We recommend installing the haas and it's python dependencies in the HaaS user's
-home directory.
-
-Firstly, HaaS depends on a utility library called moc-rest. It can be installed
+First, HaaS depends on a utility library called moc-rest. It can be installed
 via:
 
 ::
 
     git clone git://github.com/CCI-MOC/moc-rest
     cd moc-rest
-    sudo python setup.py intall --user
+    sudo python setup.py install
 
 The HaaS itself can then be installed similarly:
 
@@ -52,7 +49,7 @@ The HaaS itself can then be installed similarly:
 
     git clone git://github.com/CCI-MOC/haas
     cd haas
-    sudo python setup.py install --user
+    sudo python setup.py install
 
 **Setup**
 =================
