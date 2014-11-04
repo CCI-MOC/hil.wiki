@@ -92,8 +92,8 @@ where ``pool.xml`` contains a description of the pool::
     </target>
   </pool>
 
-(Make sure that the HaaS user can read and write to that folder.)  Then make
-the pool autostart with::
+The directory specified by path must already exist and be both readable and
+writable for the HaaS user. Then make the pool autostart with::
 
   virsh pool-autostart haas_headnodes
 
