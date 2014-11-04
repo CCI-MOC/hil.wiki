@@ -76,9 +76,10 @@ HaaS uses ``bridge-utils`` to route the traffic from the trunk port to the
 headnode.  Currently the bridges and taps for this must be created ahead of
 time.  The provided script ``create_bridges`` will create bridges for all
 VLANS in the allocation pool.  This pre-allocation is easier to reason about
-than on-demand creation, but also causes some limitations.  For instance,
-headnodes can only be connected to networks with allocated VLANs.  Note also
-that this script must be re-run on reboot.
+than on-demand creation, and avoids needing to run HaaS as root, but also
+causes some limitations.  For instance, headnodes can only be connected
+to networks with allocated VLANs.  Note also that this script must be
+re-run on reboot.
 
 Now we must make a clonable base headnode.  (One is required, and more are
 allowed.)  First create a storage pool.  Any kind can be used, but we will
