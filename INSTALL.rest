@@ -8,8 +8,8 @@ README.rst
 ==================
 
 Currently HaaS only supports one mechanism for layer-2 isolation: 802.1q
-VLANs. It expects to run on a machine with one nic (referred to as the trunk
-nic) attached to a port on a VLAN-capable switch, which is configured to
+VLANs. It expects to run on a machine with one NIC (referred to as the trunk
+NIC) attached to a port on a VLAN-capable switch, which is configured to
 trunk all VLANs that HaaS will use. This must be performed manually. HaaS
 uses this interface connect headnodes to networks.
 
@@ -30,7 +30,7 @@ Then, rest of the packages can be installed via:
     yum install libvirt bridge-utils ipmitool telnet sqlite httpd mod_wsgi
 
 In addition, HaaS depends on a number of python libraries. Many of these are
-available as rpms as well, but we recommend installing them via pip (this can
+available as RPMs as well, but we recommend installing them via pip (this can
 be done automatically as part of the process of installing HaaS itself), since
 this will use the versions with which HaaS is most well tested.
 
