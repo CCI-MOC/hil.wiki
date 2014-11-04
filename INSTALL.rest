@@ -1,41 +1,55 @@
-**Dependencies**
-================
-
-HaaS has several Python dependencies, listed in ``requirements.txt``.  These
-can be installed with ``pip``.
-
-Note particularly that HaaS depends on a helper library that we wrote, which
-can be found at https://github.com/CCI-MOC/moc-rest .  ``moc-rest`` has
-additional Python dependencies as well.
-
-In addition, HaaS requires:
-
-- ``libvirt``, for running "headnode" VMs
-- ``bridge-utils``, for networking to VMs
-- ``ipmitool``, for power cycling and monitoring physical nodes
-- ``telnet``, for communicating with some switches
-- ``sqlite``.  In future releases, other SQL databases will be supported, but
-  right now this is your only option.
-- ``apache``, and ``mod_wsgi``.  This is currently the only tested webserver
-  setup.
-
+This document describes installation and setup of HaaS on CentOS 6.5.
+It should work on other distros, but is neither well tested nor supported.
+The configuration described here is designed for deployment in production,
+for a development-oriented configuration, see the Hacking section in
+README.rst
 
 **Installation**
 ================
 
-First install the applications and Python packages, as well as the HaaS
-package.  This can be done system-wide or in a Python virtual
-environment---for details see the **Getting Started** section of
-``README.rst``
 
+HaaS requires a number of packages available through the CentOS rpm
+repositories, as well as the epel repository. Epel can be enabled via:
+
+::
+
+    yum install epel-release
+
+Then, rest of the packages can be installed via:
+
+::
+
+    yum install libvirt bridge-utils ipmitool telnet sqlite httpd mod_wsgi
+
+In addition, HaaS depends on a number of python libraries. Many of these are
+available as rpms as well, but we recommend installing them via pip (this can
+be done automatically as part of the process of installing HaaS itself), since
+this will use the versions with which HaaS is most well tested.
+
+Firstly, HaaS depends on a utility library called moc-rest. It can be installed
+via:
+
+::
+
+    git clone git://github.com/CCI-MOC/moc-rest
+    cd moc-rest
+    sudo pip install -r requirements.txt
+
+The HaaS itself can then be installed similarly:
+
+::
+
+    git clone git://github.com/CCI-MOC/haas
+    cd haas
+    sudo pip install -r requirements.txt
 
 **Configuration**
 =================
 
-HaaS is configured with the file ``haas.cfg``.  This file contains
-configuration for both the CLI client and the server.  The provided file
-``haas.cfg.example`` describes the relevant options in detail.
-
+HaaS is configured via a configuration file ``haas.cfg``. This file
+contains settings for both the CLI client and the server. The file
+``haas.cfg.example`` at the top of the source tree describes all of
+the options in detail.
 
 **Setup**
 =========
