@@ -4,9 +4,17 @@ The configuration described here is designed for deployment in production,
 for a development-oriented configuration, see the Hacking section in
 README.rst
 
+**Physical Setup**
+==================
+
+Currently HaaS only supports one mechanism for layer-2 isolation: 802.1q
+VLANs. It expects to run on a machine with one nic (referred to as the trunk
+nic) attached to a port on a VLAN-capable switch, which is configured to
+trunk all VLANs that HaaS will use. This must be performed manually. HaaS
+uses this interface connect headnodes to networks.
+
 **Installation**
 ================
-
 
 HaaS requires a number of packages available through the CentOS rpm
 repositories, as well as the epel repository. Epel can be enabled via:
@@ -43,7 +51,7 @@ The HaaS itself can then be installed similarly:
     cd haas
     sudo pip install -r requirements.txt
 
-**Configuration**
+**Setup**
 =================
 
 HaaS is configured via a configuration file ``haas.cfg``. This file
@@ -51,12 +59,14 @@ contains settings for both the CLI client and the server. The file
 ``haas.cfg.example`` at the top of the source tree describes all of
 the options in detail.
 
+This file should be placed at ``/etc/haas.cfg``.
+
 **Setup**
 =========
 
 All network traffic to headnodes in HaaS is routed through the ``trunk_port``
 NIC chosen in ``haas.cfg``, on a tagged VLAN.  So, the port on the switch that
-this NIC connects to must have all of HaaS's VLANS trunked to it.  This
+this NIC connects to must have all of HaaS's VLANs trunked to it.  This
 configuration must currently be done manually.
 
 HaaS uses ``bridge-utils`` to route the traffic from the trunk port to the
