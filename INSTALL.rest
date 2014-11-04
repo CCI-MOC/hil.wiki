@@ -85,7 +85,7 @@ Now we must make a clonable base headnode.  (One is required, and more are
 allowed.)  First create a storage pool.  Any kind can be used, but we will
 only document creating a directory-backed storage pool::
 
-  virsh pool-create pool.xml
+  virsh pool-define pool.xml
 
 where ``pool.xml`` contains a description of the pool::
 
@@ -97,11 +97,12 @@ where ``pool.xml`` contains a description of the pool::
   </pool>
 
 The directory specified by path must already exist and be both readable and
-writable for the HaaS user. Then make the pool autostart with::
+writable for the HaaS user. Then activate the pool, and make the it activate on boot, with::
 
+  virsh pool-start haas_headnodes
   virsh pool-autostart haas_headnodes
 
-Then put your base image in the storage pool directory::
+Next, put your base image in the storage pool directory::
 
   mv base.img /path/to/storage/pool/directory/
 
