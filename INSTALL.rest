@@ -1,8 +1,7 @@
 This document describes installation and setup of HaaS on CentOS 6.5.
 HaaS should work on other distros, but is neither well tested nor supported.
-The configuration described here is designed for deployment in production,
-for a development-oriented configuration, see the Hacking section in
-README.rst
+This file describes how to deploy the HaaS in production environemnts.
+For development environments, see the Hacking section in ``README.rst``
 
 **Physical Setup**
 ==================
