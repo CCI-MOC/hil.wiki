@@ -213,7 +213,7 @@ The API WSGI application currently requires root privileges, for VM
 operations.  The networking server does not.  Both require read **and** write
 access to the SQL database.
 
-**Further setup**
+**Administration**
 =================
 
 For HaaS to do anything useful, you must now use the HaaS API to add nodes to
