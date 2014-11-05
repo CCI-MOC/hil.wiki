@@ -204,22 +204,14 @@ The networking server may be started by running::
 
   haas serve_networks
 
-As the haas user, from within a directory containing haas.cfg. (The sensitivity
-to the current working directory is an inconsistency that will be fixed in the)
-next release. We recommend putting a symlink to `/etc/haas.cfg` in the HaaS
+as the HaaS user, from within a directory containing ``haas.cfg``. (The sensitivity
+to the current working directory is an inconsistency that will be fixed in the
+next release.) We recommend putting a symlink to ``/etc/haas.cfg`` in the HaaS
 user's home directory, and running the command from there.
 
 The API WSGI application currently requires root privileges, for VM
 operations.  The networking server does not.  Both require read **and** write
 access to the SQL database.
-
-HaaS is configured with the file ``haas.cfg`` .  When running the ``haas``
-executable, ``haas.cfg`` must be in your working directory.  (Note that ``haas
-serve_networks`` runs the ``haas`` executable.)  When running the API server
-as a WSGI application, ``haas.cfg`` must be at ``/etc/haas.cfg``.  (This is an
-inconsistency that will be fixed in later versions of HaaS.  For now, we
-recommend using symlinks to ensure consistency.)
-
 
 **Further setup**
 =================
