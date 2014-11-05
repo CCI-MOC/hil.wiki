@@ -202,8 +202,8 @@ writable by the HaaS user. It can be created with::
 
   haas init_db
 
-**Running**
-===========
+**Running the Server**
+----------------------
 
 HaaS consists of two services: an API server, and a networking server.  The
 former is a WSGI application, which we recommend running with Apache's
@@ -238,6 +238,19 @@ The networking server may be started by running::
   haas serve_networks
 
 as the HaaS user.
+
+**Using**
+=========
+
+Interaction with HaaS occurs via its REST API. The high-level semantics of the
+API are documented in ``docs/apidesc.md``, and the mapping to HTTP is described
+in ``docs/rest_api.md``.
+
+The ``haas`` command line tool can act as a wrapper around this API. running
+``haas help`` will display an overview of the available commands. The same caveat
+regarding ``haas.cfg`` applies to client side operations as well, though only the
+``client`` section is needed, so users without access to the global configuration
+file may use a more minimal one.
 
 **Administration**
 =================
