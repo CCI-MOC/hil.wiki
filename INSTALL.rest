@@ -78,11 +78,21 @@ causes some limitations.  For instance, headnodes can only be connected
 to networks with allocated VLANs.  Note also that this script must be
 re-run on reboot.
 
+We must reconfigure ``libvirt`` to allow (some) unprivileged users access to the system QEMU session.  To do this, edit ``/etc/libvirt/libvirtd.conf`` and uncomment the following lines::
+
+  unix_sock_group = "libvirt"
+  auth_unix_ro = "none"
+  auth_unix_rw = "none"
+
+Then create the group 'libvirt' and add the HaaS user to that group.  Finally, restart ``libvirt`` with::
+
+  service libvirtd restart
+
 Now we must make a clonable base headnode.  (One is required, and more are
 allowed.)  First create a storage pool.  Any kind can be used, but we will
 only document creating a directory-backed storage pool::
 
-  virsh pool-define pool.xml
+  virsh --connect qemu:///system pool-define pool.xml
 
 where ``pool.xml`` contains a description of the pool::
 
@@ -93,11 +103,10 @@ where ``pool.xml`` contains a description of the pool::
     </target>
   </pool>
 
-The directory specified by path must already exist and be both readable and
-writable for the HaaS user. Then activate the pool, and make the it activate on boot, with::
+The directory specified by path must alread exist. Then activate the pool, and make the it activate on boot, with::
 
-  virsh pool-start haas_headnodes
-  virsh pool-autostart haas_headnodes
+  virsh --connect qemu:///system pool-start haas_headnodes
+  virsh --connect qemu:///system pool-autostart haas_headnodes
 
 Next, put your base image in the storage pool directory::
 
@@ -105,7 +114,7 @@ Next, put your base image in the storage pool directory::
 
 Finally, create the base headnode with::
 
-  virsh define base.xml
+  virsh --connect qemu:///system define base.xml
 
 where ``base.xml`` contains a description of the headnode::
 
