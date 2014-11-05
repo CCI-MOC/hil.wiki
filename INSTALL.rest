@@ -174,9 +174,40 @@ Finally, initialize an empty database with::
 
 HaaS consists of two services: an API server, and a networking server.  The
 former is a WSGI application, which we recommend running with Apache's
-``mod_wsgi``.  Start the latter with::
+``mod_wsgi``. Create a file ``/etc/httpd/conf.d/wsgi.conf``, with the contents:
+
+::
+
+  LoadModule wsgi_module modules/mod_wsgi.so
+  WSGISocketPrefix run/wsgi
+  
+  <VirtualHost 127.0.0.1:80>
+    ServerName 127.0.0.1
+    WSGIDaemonProcess haas_user user=haas_user group=haas_user threads=2
+    WSGIScriptAlias / /var/www/haas/haas.wsgi
+    <Directory /var/www/haas>
+      WSGIProcessGroup haas_user
+      WSGIApplicationGroup %{GLOBAL}
+      Order deny,allow
+      Allow from all
+    </Directory>
+  </VirtualHost>
+
+(The file may already exist, with just the ``LoadModule`` option. If so, it is safe to replace it.)
+
+Copy the file ``haas.wsgi`` from the top of the haas source tree to the
+location indicated by the ``WSGIScriptAlias`` option. The virtual host
+and server name should be set according to the hostname (and port) by
+which clients will access the api. Then, restart Apache.
+
+The networking server may be started by running::
 
   haas serve_networks
+
+As the haas user, from within a directory containing haas.cfg. (The sensitivity
+to the current working directory is an inconsistency that will be fixed in the)
+next release. We recommend putting a symlink to `/etc/haas.cfg` in the HaaS
+user's home directory, and running the command from there.
 
 The API WSGI application currently requires root privileges, for VM
 operations.  The networking server does not.  Both require read **and** write
