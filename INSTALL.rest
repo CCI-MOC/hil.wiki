@@ -175,10 +175,14 @@ thoroughly.  Further, this set of XML duplicates the path to storage
 directory---this seems unnecessary.
 
 
-Finally, initialize an empty database with::
+**Database Setup**
+==================
+
+HaaS leverages an SQL database. At present, the only supported DBMS is sqlite;
+future releases will support other DBMSes. The database much be readable and
+writable by the HaaS user. It can be created with::
 
   haas init_db
-
 
 **Running**
 ===========
