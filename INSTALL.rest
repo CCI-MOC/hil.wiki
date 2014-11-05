@@ -51,7 +51,7 @@ The HaaS itself can then be installed similarly:
     cd haas
     sudo python setup.py install
 
-**Setup**
+**Configuration**
 =================
 
 HaaS is configured via a configuration file ``haas.cfg``. This file
