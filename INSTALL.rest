@@ -49,7 +49,15 @@ contains settings for both the CLI client and the server. The file
 ``haas.cfg.example`` at the top of the source tree describes all of
 the options in detail.
 
-This file should be placed at ``/etc/haas.cfg``.
+This file should be placed at ``/etc/haas.cfg``; The ``haas.wsgi``
+script, described below, requires this. Awkwardly, the ``haas``
+command line tool expects the file to be present in its current
+working directory. This will be fixed in the next release, but for
+now the recommended approach is to put the file in ``/etc`` and then
+create a symlink to it in the HaaS user's home directory -- this is
+a sensible place to do many things. The instructions below assume this
+symlink exists, and all invocations of the ``haas`` executable happen
+in the same directory.
 
 **Networking Setup**
 ====================
@@ -82,7 +90,7 @@ run on each boot. For now, the recomended approach is to add
 
 ::
 
-  (cd /etc/haas && create_bridges)
+  (cd /etc && create_bridges)
 
 to the end of ``/etc/rc.local``.
 
@@ -219,14 +227,7 @@ The networking server may be started by running::
 
   haas serve_networks
 
-as the HaaS user, from within a directory containing ``haas.cfg``. (The sensitivity
-to the current working directory is an inconsistency that will be fixed in the
-next release.) We recommend putting a symlink to ``/etc/haas.cfg`` in the HaaS
-user's home directory, and running the command from there.
-
-The API WSGI application currently requires root privileges, for VM
-operations.  The networking server does not.  Both require read **and** write
-access to the SQL database.
+as the HaaS user.
 
 **Administration**
 =================
