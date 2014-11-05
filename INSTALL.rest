@@ -41,8 +41,18 @@ The HaaS itself can then be installed similarly:
     cd haas
     sudo python setup.py install
 
+**Setup**
+=========
+
+Once HaaS is installed, there is some additional setup to do, which
+is described in detail here.
+
+We recommend running HaaS as its own user; in the instructions below
+we assume the existence of a user called ``haas_user``, whose primary
+groups is also called ``haas_user``.
+
 **Configuration**
-=================
+-----------------
 
 HaaS is configured via a configuration file ``haas.cfg``. This file
 contains settings for both the CLI client and the server. The file
@@ -59,8 +69,8 @@ a sensible place to do many things. The instructions below assume this
 symlink exists, and all invocations of the ``haas`` executable happen
 in the same directory.
 
-**Networking Setup**
-====================
+**Networking**
+--------------
 
 Currently HaaS only supports one mechanism for layer-2 isolation: 802.1q
 VLANs. It expects to run on a machine with one NIC (referred to as the trunk
@@ -94,8 +104,8 @@ run on each boot. For now, the recomended approach is to add
 
 to the end of ``/etc/rc.local``.
 
-**Libvirt Setup**
-=================
+**Libvirt**
+-----------
 
 We must reconfigure ``libvirt`` to allow (some) unprivileged users access to the system QEMU session.  To do this, edit ``/etc/libvirt/libvirtd.conf`` and uncomment the following lines::
 
@@ -183,8 +193,8 @@ thoroughly.  Further, this set of XML duplicates the path to storage
 directory---this seems unnecessary.
 
 
-**Database Setup**
-==================
+**Database**
+------------
 
 HaaS leverages an SQL database. At present, the only supported DBMS is sqlite;
 future releases will support other DBMSes. The database much be readable and
