@@ -127,7 +127,6 @@ where ``base.xml`` contains a description of the headnode::
     <name>base</name>
     <currentMemory>524288</currentMemory>
     <memory>524288</memory>
-    <uuid>30d18a08-d6d8-d5d4-f675-8c42c11d6c62</uuid>
     <os>
       <type arch='x86_64'>hvm</type>
       <boot dev='hd'/>
