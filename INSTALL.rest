@@ -84,7 +84,12 @@ We must reconfigure ``libvirt`` to allow (some) unprivileged users access to the
   auth_unix_ro = "none"
   auth_unix_rw = "none"
 
-Then create the group 'libvirt' and add the HaaS user to that group.  Finally, restart ``libvirt`` with::
+Then create the group 'libvirt' and add the HaaS user to that group::
+
+  groupadd libvirt
+  gpasswd libvirt -a haas_user
+
+Finally, restart ``libvirt`` with::
 
   service libvirtd restart
 
