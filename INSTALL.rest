@@ -3,15 +3,6 @@ HaaS should work on other distros, but is neither well tested nor supported.
 This file describes how to deploy the HaaS in production environemnts.
 For development environments, see the Hacking section in ``README.rst``
 
-**Physical Setup**
-==================
-
-Currently HaaS only supports one mechanism for layer-2 isolation: 802.1q
-VLANs. It expects to run on a machine with one NIC (referred to as the trunk
-NIC) attached to a port on a VLAN-capable switch, which is configured to
-trunk all VLANs that HaaS will use. This must be performed manually. HaaS
-uses this interface connect headnodes to networks.
-
 **Installation**
 ================
 
@@ -60,22 +51,43 @@ the options in detail.
 
 This file should be placed at ``/etc/haas.cfg``.
 
-**Setup**
-=========
+**Networking Setup**
+====================
 
-All network traffic to headnodes in HaaS is routed through the ``trunk_port``
-NIC chosen in ``haas.cfg``, on a tagged VLAN.  So, the port on the switch that
-this NIC connects to must have all of HaaS's VLANs trunked to it.  This
-configuration must currently be done manually.
+Currently HaaS only supports one mechanism for layer-2 isolation: 802.1q
+VLANs. It expects to run on a machine with one NIC (referred to as the trunk
+NIC) attached to a port on a VLAN-capable managed switch, which is configured
+to trunk all VLANs that HaaS will use. This must be performed manually. HaaS
+uses this interface connect headnodes to networks.
 
-HaaS uses ``bridge-utils`` to route the traffic from the trunk port to the
-headnode.  Currently the bridges and taps for this must be created ahead of
-time.  The provided script ``create_bridges`` will create bridges for all
-VLANS in the allocation pool.  This pre-allocation is easier to reason about
+HaaS must additionally have IP connectivity to the switch's administration console.
+Right now the only mechanism for connecting to the switch is via telnet (though
+ssh will be supported in a future release). As such, the administration console
+should only be accessible through a trusted private network.
+
+All network traffic to headnodes in HaaS is routed through the trunk NIC,
+on a tagged VLAN.  As such, the port on the switch that this NIC connects
+to must have all of HaaS's VLANs trunked to it.  This configuration must
+currently be done manually.
+
+HaaS uses Linux bridges to route the traffic from the trunk NIC to the
+headnodes. Currently the bridges and VLAN NICs for this must be created
+ahead of time.  The provided script ``create_bridges`` will create bridges
+for all VLANS in the allocation pool. It must be run in the directory that
+contains ``haas.cfg``. This pre-allocation is easier to reason about
 than on-demand creation, and avoids needing to run HaaS as root, but also
-causes some limitations.  For instance, headnodes can only be connected
+has some limitations.  For instance, headnodes can only be connected
 to networks with allocated VLANs.  Note also that this script must be
-re-run on reboot.
+run on each boot. For now, the recomended approach is to add
+
+::
+
+  (cd /etc/haas && create_bridges)
+
+to the end of ``/etc/rc.local``.
+
+**Libvirt Setup**
+=================
 
 We must reconfigure ``libvirt`` to allow (some) unprivileged users access to the system QEMU session.  To do this, edit ``/etc/libvirt/libvirtd.conf`` and uncomment the following lines::
 
