@@ -125,7 +125,6 @@ where ``base.xml`` contains a description of the headnode::
 
   <domain type='kvm'>
     <name>base</name>
-    <currentMemory>524288</currentMemory>
     <memory>524288</memory>
     <os>
       <type arch='x86_64'>hvm</type>
@@ -148,11 +147,10 @@ where ``base.xml`` contains a description of the headnode::
       </disk>
       <interface type='network'>
         <source network='default'/>
-        <mac address='52:54:00:9c:94:3b'/>
         <model type='virtio'/>
       </interface>
       <input type='tablet' bus='usb'/>
-      <graphics type='vnc' port='-1'/>
+      <graphics type='vnc'/>
       <console type='pty'/>
       <sound model='ac97'/>
       <video>
