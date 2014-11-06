@@ -196,9 +196,10 @@ directory---this seems unnecessary.
 **Database**
 ------------
 
-HaaS leverages an SQL database. At present, the only supported DBMS is sqlite;
-future releases will support other DBMSes. The database much be readable and
-writable by the HaaS user. It can be created with::
+HaaS uses an SQL database. At present, the only supported database is sqlite;
+future releases will support other SQL databases. The database must be readable and
+writable by the HaaS user. The following command will create it (in the location
+specified in ``haas.cfg``) and initialize its tables::
 
   haas init_db
 
