@@ -46,7 +46,9 @@ The HaaS itself can then be installed similarly:
 
 We recommend running HaaS as its own user; in the instructions below
 we assume the existence of a user called ``haas_user``, whose primary
-groups is also called ``haas_user``.
+groups is also called ``haas_user``::
+
+  useradd haas_user
 
 **Configuration**
 -----------------
