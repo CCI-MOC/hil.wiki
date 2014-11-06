@@ -44,9 +44,6 @@ The HaaS itself can then be installed similarly:
 **Setup**
 =========
 
-Once HaaS is installed, there is some additional setup to do, which
-is described in detail here.
-
 We recommend running HaaS as its own user; in the instructions below
 we assume the existence of a user called ``haas_user``, whose primary
 groups is also called ``haas_user``.
