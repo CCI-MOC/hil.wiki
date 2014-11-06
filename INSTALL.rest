@@ -227,7 +227,9 @@ former is a WSGI application, which we recommend running with Apache's
 Copy the file ``haas.wsgi`` from the top of the haas source tree to the
 location indicated by the ``WSGIScriptAlias`` option. The virtual host
 and server name should be set according to the hostname (and port) by
-which clients will access the api. Then, restart Apache.
+which clients will access the api. Then, restart Apache::
+
+  service httpd restart
 
 The networking server may be started by running::
 
