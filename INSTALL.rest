@@ -82,10 +82,10 @@ headnodes. Currently the bridges and VLAN NICs for this must be created
 ahead of time.  The provided script ``create_bridges`` will create bridges
 for all VLANS in the allocation pool. It must be run in the directory that
 contains ``haas.cfg``. This pre-allocation is easier to reason about
-than on-demand creation, and avoids needing to run HaaS as root, but also
-has some limitations.  For instance, headnodes can only be connected
-to networks with allocated VLANs.  Note also that this script must be
-run on each boot. For now, the recomended approach is to add
+than on-demand creation, and allows HaaS to be run as an unprivileged user.
+But it also causes some limitations.  For instance, because of this, headnodes
+can only be connected to networks with allocated VLANs.  The bridges must also
+be pre-allocated again on each boot. For now, the recomended approach is to add
 
 ::
 
