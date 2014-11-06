@@ -54,9 +54,9 @@ groups is also called ``haas_user``::
 -----------------
 
 HaaS is configured via a configuration file ``haas.cfg``. This file
-contains settings for both the CLI client and the server. The file
-``haas.cfg.example`` at the top of the source tree describes all of
-the options in detail.
+contains settings for both the CLI client and the server. Carefully read the file
+``haas.cfg.example`` (at the top of the source tree), to understand and correctly
+set all of the options.
 
 This file should be placed at ``/etc/haas.cfg``; The ``haas.wsgi``
 script, described below, requires this. Awkwardly, the ``haas``
