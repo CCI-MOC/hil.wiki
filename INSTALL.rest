@@ -72,20 +72,10 @@ executable happen in the same directory.
 --------------
 
 Currently HaaS only supports one mechanism for layer-2 isolation: 802.1q
-VLANs. It expects to run on a machine with one NIC (referred to as the trunk
-NIC) attached to a port on a VLAN-capable managed switch, which is configured
-to trunk all VLANs that HaaS will use. This must be performed manually. HaaS
-uses this interface connect headnodes to networks.
-
-HaaS must additionally have IP connectivity to the switch's administration console.
-Right now the only mechanism for connecting to the switch is via telnet (though
-ssh will be supported in a future release). As such, the administration console
-should only be accessible through a trusted private network.
-
-All network traffic to headnodes in HaaS is routed through the trunk NIC,
-on a tagged VLAN.  As such, the port on the switch that this NIC connects
-to must have all of HaaS's VLANs trunked to it.  This configuration must
-currently be done manually.
+VLANs. One NIC is designated the "trunk NIC".  All network traffic to headnodes
+in HaaS is routed through this trunk NIC, on a tagged VLAN.  As such, the port
+on the switch that this NIC connects to must have all of HaaS's VLANs trunked to
+it.  Currently, this configuration must be done manually.
 
 HaaS uses Linux bridges to route the traffic from the trunk NIC to the
 headnodes. Currently the bridges and VLAN NICs for this must be created
@@ -102,6 +92,12 @@ run on each boot. For now, the recomended approach is to add
   (cd /etc && create_bridges)
 
 to the end of ``/etc/rc.local``.
+
+HaaS must additionally have IP connectivity to the switch's administration console.
+Right now the only mechanism for connecting to the switch is via telnet (though
+ssh will be supported in a future release). As such, the administration console
+should only be accessible through a trusted private network.
+
 
 **Libvirt**
 -----------
