@@ -17,11 +17,11 @@ Then, rest of the packages can be installed via:
 
 ::
 
-    yum install libvirt bridge-utils ipmitool telnet sqlite httpd mod_wsgi
+    yum install libvirt bridge-utils ipmitool telnet sqlite httpd mod_wsgi python-pip
 
 In addition, HaaS depends on a number of python libraries. Many of these are
-available as RPMs as well, but we recommend installing them via pip (this can
-be done automatically as part of the process of installing HaaS itself), since
+available as RPMs as well, but we recommend installing them via pip (this is
+done automatically as part of the process of installing HaaS itself), since
 this will use the versions with which HaaS is most well tested.
 
 First, HaaS depends on a utility library called moc-rest. It can be installed
