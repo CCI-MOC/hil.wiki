@@ -60,11 +60,12 @@ This file should be placed at ``/etc/haas.cfg``; The ``haas.wsgi``
 script, described below, requires this. Awkwardly, the ``haas``
 command line tool expects the file to be present in its current
 working directory. This will be fixed in the next release, but for
-now the recommended approach is to put the file in ``/etc`` and then
-create a symlink to it in the HaaS user's home directory -- this is
-a sensible place to do many things. The instructions below assume that
-this symlink exists, and that all invocations of the ``haas``
-executable happen in the same directory.
+now, put the file in ``/etc`` and create a symlink to it in the
+HaaS user's home directory::
+
+  ln -s /etc/haas.cfg /var/lib/haas/
+
+This is where all HaaS commands in these instructions should be run.
 
 **Networking**
 --------------
