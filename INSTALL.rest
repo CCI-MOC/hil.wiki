@@ -51,7 +51,7 @@ First create a system user ``haas_user`` with::
 **Configuration**
 -----------------
 
-HaaS is configured via a configuration file ``haas.cfg``. This file
+HaaS is configured with ``haas.cfg``. This file
 contains settings for both the CLI client and the server. Carefully read the file
 ``haas.cfg.example`` (at the top of the source tree), to understand and correctly
 set all of the options.
