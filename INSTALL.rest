@@ -280,7 +280,7 @@ if you prefer.
 
 Next, configure DHCP and TFTP servers that will boot nodes into some automated
 install image.  We have an example of this in ``examples/puppet_headnode``.  In
-this example, we used Kickstart to automate a Centos install.  Our kickstart file
+this example, we use Kickstart to automate a Centos install.  Our kickstart file
 configures very little of the system, but complicated configuration can be done
 this way, especially by using Kickstart to install a tool such as Puppet.
 
