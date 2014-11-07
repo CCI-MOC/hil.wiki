@@ -45,8 +45,8 @@ The HaaS itself can then be installed similarly:
 =========
 
 We recommend running HaaS as its own user; in the instructions below
-we assume the existence of a user called ``haas_user``, whose primary
-groups is also called ``haas_user``::
+we assume the existence of a system user called ``haas_user``, with
+primary group ``haas_user``::
 
   useradd haas_user -d /var/lib/haas -m -r
 
