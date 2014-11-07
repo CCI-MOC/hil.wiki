@@ -44,9 +44,7 @@ The HaaS itself can then be installed similarly:
 **Setup**
 =========
 
-We recommend running HaaS as its own user; in the instructions below
-we assume the existence of a system user called ``haas_user``, with
-primary group ``haas_user``::
+First create a system user ``haas_user`` with::
 
   useradd haas_user -d /var/lib/haas -m -r
 
