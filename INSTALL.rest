@@ -249,6 +249,9 @@ The ``haas`` command line tool is a wrapper around this API. Running
 here, only the ``client`` section is needed, so users without access to the
 global configuration file may use a more minimal one.
 
+**Administration**
+------------------
+
 For HaaS to do anything useful, you must now use the HaaS API to populate the
 database with information about the resources in your datacenter -- chiefly
 nodes and their NICs, and the ports to which those NICs are attached. These
@@ -262,3 +265,28 @@ are the relevant API calls:
 - ``port_delete``
 - ``port_connect_nic``
 - ``port_detach_nic``
+
+**Deploying Machines**
+----------------------
+
+The most basic workflow for deploying machines onto a set of nodes allocated
+with HaaS is as follows.  First, create a headnode, and attach it to the network
+that the hardware nodes PXE boot off of.  Then, enter the headnode by VNCing to
+it from the headnode host.  (The VNC port can be found with ``show_headnode``.) 
+From there, you can set up SSH access, or you can continue to use VNC if you prefer.
+
+Next, configure DHCP and TFTP servers that will boot nodes into some automated
+install image.  We have an example of this in ``examples/puppet_headnode``.  In
+this example, we used Kickstart to automate a Centos install.  Our kickstart file
+configures very little of the system, but complicated configuration can be done
+this way, especially by using Kickstart to install a tool such as Puppet.
+
+Our setup has one additional trick.  We run a server that, firstly, serves the
+Kickstart file, but secondly makes it so each node only PXE boots the installer
+once.  The last thing each node does while installing is to tell the server to
+delete its symlink from the TFTP config, which will make the machine fall back
+to hard-disk booting the installed system.
+
+This is, as the filepath states, merely an example of how you might deploy to
+physical nodes.  Existing deployment systems such as Canonical's MAAS have also
+been run succesfully.
