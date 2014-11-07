@@ -136,7 +136,9 @@ The directory specified by path must alread exist. Then activate the pool, and m
   virsh --connect qemu:///system pool-start haas_headnodes
   virsh --connect qemu:///system pool-autostart haas_headnodes
 
-Next, put your base image in the storage pool directory::
+Get a base image from http://cloud-images.ubuntu.com/trusty/current/trusty-server-cloudimg-amd64-disk1.img,
+
+and put it in the storage pool directory::
 
   mv base.img /path/to/storage/pool/directory/
 
