@@ -244,11 +244,11 @@ Interaction with HaaS occurs via its REST API. The high-level semantics of the
 API are documented in ``docs/apidesc.md``, and the mapping to HTTP is described
 in ``docs/rest_api.md``.
 
-The ``haas`` command line tool can act as a wrapper around this API. running
-``haas help`` will display an overview of the available commands. The same caveat
-regarding ``haas.cfg`` applies to client side operations as well, though only the
-``client`` section is needed, so users without access to the global configuration
-file may use a more minimal one.
+The ``haas`` command line tool is a wrapper around this API. Running
+``haas help`` will display an overview of the available commands. Just as with
+``haas serve_networks``, ``haas.cfg`` must be in your working directory.  But
+here, only the ``client`` section is needed, so users without access to the
+global configuration file may use a more minimal one.
 
 For HaaS to do anything useful, you must now use the HaaS API to populate the
 database with information about the resources in your datacenter -- chiefly
