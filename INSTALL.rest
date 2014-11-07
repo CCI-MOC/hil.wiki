@@ -272,8 +272,11 @@ are the relevant API calls:
 The most basic workflow for deploying machines onto a set of nodes allocated
 with HaaS is as follows.  First, create a headnode, and attach it to the network
 that the hardware nodes PXE boot off of.  Then, enter the headnode by VNCing to
-it from the headnode host.  (The VNC port can be found with ``show_headnode``.) 
-From there, you can set up SSH access, or you can continue to use VNC if you prefer.
+it from the headnode host.  (The VNC port can be found with ``show_headnode``.
+Currently there is no authentication on the VNC server---this will be fixed in a
+future release, which will also enable users to connect from other machines.) From
+there, you can set up SSH access to the headnode, or you can continue to use VNC
+if you prefer.
 
 Next, configure DHCP and TFTP servers that will boot nodes into some automated
 install image.  We have an example of this in ``examples/puppet_headnode``.  In
