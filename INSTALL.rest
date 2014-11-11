@@ -238,7 +238,7 @@ as the HaaS user. To make this happen on boot, add the following to ``/etc/rc.lo
 
 ::
 
-  su haas_user -c 'haas serve_networks' &
+  (cd /var/lib/haas && su haas_user -c 'haas serve_networks') &
 
 **Using**
 =========
