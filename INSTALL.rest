@@ -56,7 +56,7 @@ contains settings for both the CLI client and the server. Carefully read the fil
 ``haas.cfg.example`` (at the top of the source tree), to understand and correctly
 set all of the options.
 
-This file should be placed at ``/etc/haas.cfg``; The ``haas.wsgi``
+The file should be placed at ``/etc/haas.cfg``; The ``haas.wsgi``
 script, described below, requires this. Awkwardly, the ``haas``
 command line tool expects the file to be present in its current
 working directory. This will be fixed in the next release, but for
@@ -71,7 +71,7 @@ This is where all HaaS commands in these instructions should be run.
 --------------
 
 Currently HaaS only supports one mechanism for layer-2 isolation: 802.1q
-VLANs. One NIC is designated the "trunk NIC".  All network traffic to headnodes
+VLANs. One NIC on the HaaS host is designated the "trunk NIC".  All network traffic to headnode VMs
 in HaaS is routed through this trunk NIC, on a tagged VLAN.  As such, the port
 on the switch that this NIC connects to must have all of HaaS's VLANs trunked to
 it.  Currently, this configuration must be done manually.
@@ -136,9 +136,7 @@ The directory specified by path must alread exist. Then activate the pool, and m
   virsh --connect qemu:///system pool-start haas_headnodes
   virsh --connect qemu:///system pool-autostart haas_headnodes
 
-Get a base image from http://cloud-images.ubuntu.com/trusty/current/trusty-server-cloudimg-amd64-disk1.img,
-
-and put it in the storage pool directory::
+Get a base image from http://cloud-images.ubuntu.com/trusty/current/trusty-server-cloudimg-amd64-disk1.img, and put it in the storage pool directory::
 
   mv base.img /path/to/storage/pool/directory/
 
