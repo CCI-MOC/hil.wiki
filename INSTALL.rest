@@ -230,6 +230,10 @@ which clients will access the api. Then, restart Apache::
 
   service httpd restart
 
+You should also set apache to start on boot::
+
+  chkconfig httpd on
+
 The networking server may be started by running::
 
   haas serve_networks &
