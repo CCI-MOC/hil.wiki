@@ -127,18 +127,18 @@ where ``pool.xml`` contains a description of the pool::
   <pool type="dir">
     <name>haas_headnodes</name>
     <target>
-      <path>/path/to/storage/pool/directory</path>
+      <path>/var/lib/libvirt/images</path>
     </target>
   </pool>
 
-The directory specified by path must alread exist. Then activate the pool, and make the it activate on boot, with::
+The directory specified by path must already exist, and be readable and writable by the ``libvirt`` user. Then activate the pool, and make the it activate on boot, with::
 
   virsh --connect qemu:///system pool-start haas_headnodes
   virsh --connect qemu:///system pool-autostart haas_headnodes
 
 Get a base image from http://cloud-images.ubuntu.com/trusty/current/trusty-server-cloudimg-amd64-disk1.img, and put it in the storage pool directory::
 
-  mv base.img /path/to/storage/pool/directory/
+  mv base.img /var/lib/libvirt/images
 
 Finally, create the base headnode with::
 
@@ -165,7 +165,7 @@ where ``base.xml`` contains a description of the headnode::
       <emulator>/usr/libexec/qemu-kvm</emulator>
       <disk type='file' device='disk'>
         <driver name='qemu' type='qcow'/>
-        <source file='/path/to/storage/pool/directory/base.img'/>
+        <source file='/var/lib/libvirt/images/base.img'/>
         <target dev='vda' bus='virtio'/>
       </disk>
       <interface type='network'>
