@@ -13,7 +13,7 @@ repositories, as well as the EPEL repository. EPEL can be enabled via:
 
     yum install epel-release
 
-Then, rest of the packages can be installed via:
+Then, the rest of the packages can be installed via:
 
 ::
 
@@ -46,7 +46,7 @@ The HaaS itself can then be installed similarly:
 
 First create a system user ``haas_user`` with::
 
-  useradd haas_user -d /var/lib/haas -m -r
+  sudo useradd haas_user -d /var/lib/haas -m -r
 
 **Configuration**
 -----------------
@@ -63,7 +63,7 @@ working directory. This will be fixed in the next release, but for
 now, put the file in ``/etc`` and create a symlink to it in the
 HaaS user's home directory::
 
-  ln -s /etc/haas.cfg /var/lib/haas/
+  sudo ln -s /etc/haas.cfg /var/lib/haas/
 
 This is where all HaaS commands in these instructions should be run.
 
@@ -81,8 +81,8 @@ headnodes. Currently the bridges and VLAN NICs for this must be created
 ahead of time.  The provided script ``create_bridges`` will create bridges
 for all VLANS in the allocation pool. It must be run in the directory that
 contains ``haas.cfg``. This pre-allocation is easier to reason about
-than on-demand creation, and allows HaaS to be run as an unprivileged user.
-But it also causes some limitations.  For instance, because of this, headnodes
+than on-demand creation, and allows HaaS to be run as an unprivileged user,
+but it also causes some limitations.  For instance, because of this, headnodes
 can only be connected to networks with allocated VLANs.  The bridges must also
 be pre-allocated again on each boot. For now, the recomended approach is to add
 
@@ -109,12 +109,12 @@ We must reconfigure ``libvirt`` to allow (some) unprivileged users access to the
 
 Then create the group 'libvirt' and add the HaaS user to that group::
 
-  groupadd libvirt
-  gpasswd libvirt -a haas_user
+  sudo groupadd libvirt
+  sudo gpasswd libvirt -a haas_user
 
 Finally, restart ``libvirt`` with::
 
-  service libvirtd restart
+  sudo service libvirtd restart
 
 Now we must make a clonable base headnode.  (One is required, and more are
 allowed.)  First create a storage pool.  Any kind can be used, but we will
@@ -192,8 +192,8 @@ directory---this seems unnecessary.
 
 HaaS uses an SQL database. At present, the only supported database is sqlite;
 future releases will support other SQL databases. The database must be readable and
-writable by the HaaS user. The following command will create it (in the location
-specified in ``haas.cfg``) and initialize its tables::
+writable by the HaaS user. Running the following command as ``haas_user`` will create
+it (in the location specified in ``haas.cfg``) and initialize its tables::
 
   haas init_db
 
@@ -228,11 +228,11 @@ location indicated by the ``WSGIScriptAlias`` option. The virtual host
 and server name should be set according to the hostname (and port) by
 which clients will access the api. Then, restart Apache::
 
-  service httpd restart
+  sudo service httpd restart
 
 You should also set apache to start on boot::
 
-  chkconfig httpd on
+  sudo chkconfig httpd on
 
 The networking server may be started by running::
 
