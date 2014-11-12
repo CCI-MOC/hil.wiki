@@ -138,7 +138,7 @@ The directory specified by path must already exist, and be readable and writable
 
 Get a base image from http://cloud-images.ubuntu.com/trusty/current/trusty-server-cloudimg-amd64-disk1.img, and put it in the storage pool directory::
 
-  mv base.img /var/lib/libvirt/images
+  mv base.img /var/lib/libvirt/images/
 
 Finally, create the base headnode with::
 
