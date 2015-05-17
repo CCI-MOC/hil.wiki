@@ -75,3 +75,6 @@ categories:
      it's out of scope for this proposal, we should at some point decide how
      prevent issues from falling into a black hole. `Long-term` may have a use
      marking issues that can't realistically be solved in the near future.
+
+* We should document the usages of category (1). These *are* well defined, but
+  right now only in our heads.
