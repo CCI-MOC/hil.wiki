@@ -27,6 +27,8 @@ The high level view of this change is as follows:
 * Add a "Switch" database model, which will store the information about switches
   that is currently encoded in the config file, and a corresponding switch_regsiter
   API call (admin-only).
+* Define a global ``network_pool`` object, which will be provided by
+  network type specific backends (e.g. VLANs vs. rhaas).
 * Use SQLAlchemy's [joined table inheritance][jti] to make the Switch database
   model polymorphic. Extensions can define subclasses of Switch.
 * Convert the `dell`, `nexus`, `simple_vlan`, and `complex_vlan` drivers 
@@ -106,48 +108,15 @@ The `serve_networks` daemon can apply networking operations by following
 links from nics to ports to switches, and invoking the `apply_networking`
 method on the correct switch.
 
-## Porting existing drivers
+Extensions which implement switches are responsible for importing the 
+network pool driver that they need (see below).
 
-The `nexus` and `dell` drivers can be each be modified to declare a subclass
-of `Switch`, storing the information that was previously in `haas.cfg`
-(e.g. host, password...) as instance variables/columns.
+## Network pools
 
-The `simple_vlan` and `complex_vlan` drivers, at least for present
-functionality, are obviated by this change. The complex driver deals with
-aggregating multiple switches and dispatching calls to the correct underlying
-switch, but in the model described above, this "just works" --- simply
-following the links from nics to ports to switches will yield the right result.
-`simple_vlan` exists primarily as a way to provide the same abstraction as
-`complex_vlan`, but without the aggregating implementation.
-
-There are things to think about related to possible future network types.
-In the section "Multiple network types" below, I address these, though
-They need not be implemented along with this change --- it is sufficient
-to convince ourselves that we can extend this model naturally when need be.
-
-## Incorporating a recursive HaaS network driver
-
-The recursive HaaS network driver could be implemented as a switch; the
-database object would store:
-
-* The API endpoint to the base HaaS
-* The project name (and credentials) to use
-
-Port labels for the recursive HaaS driver would be (node label, nic label)
-pairs for the corresponding objects in the base HaaS.
-
-`apply_networking` would forward calls to base HaaS.
-
-Note that this proposal does not attempt to tackle the async-related
-questions that this raises; we still need to figure out that design
-problem.
-
-# Multiple network types
-
-We may eventually want to support not just different switches, but
+We will want to support not just different switches, but
 different types of *network*. Right now the only type of network
-is an 802.1q VLAN network, with the VLAN id allocated statically and
-globally at network creation time.
+is an 802.1q VLAN network, with the VLAN id for each network allocated 
+statically and globally at network creation time.
 
 In the future, we may want to add support for other things including:
 
@@ -157,21 +126,66 @@ In the future, we may want to add support for other things including:
   Juniper switches apparently are able to support this, though we can't
   transparently span multiple switches this way, like we can with the
   current network type.
+* Recursive HaaS networks -- the work of allocating the network should 
+  be forwarded to the base HaaS.
 * Entirely other network types, e.g. infiniband or fibrechannel.
 
-When the time comes, we can break out the `Network` database model into
-subclasses, much the way we have here. Instead of a network_id field,
-we'd have a type, and the subclass's table would store any necessary
-extra information. We're essentially already doing this with the VLAN id.
+Of these, only the recursive HaaS is immediately on the horizon.
 
-As of right now, the HaaS assumes all networking equipment forms a
-fully-connected graph, which means that it must be possible to attach a given
-network to any port in the network. This proposal does not provide a way to
-remove that constraint, but it would still be possible to use e.g. the
-non-global VLAN driver when you have a network that supports it. An
-administrator would have to be sure to only enable network type drivers which
-are compatible with their switches, but we could check the configuration up
-front to make this less hazardous.
+HaaS assumes that all switches form a fully-connected graph. Therefore, 
+whatever network type is in use MUST be supported by *all* switches in 
+the network. For the time being, we will impose the restriction that 
+HaaS may only be configured to use one network type at a time.
+
+We will have a global `network_pool` object, which will be responsible 
+for coordinating the use of underlying network resources (usually in the 
+form of some internal identifier, like a VLAN id or the network name on 
+a base HaaS). There will be an option in `haas.config` whose value is 
+the fully qualified path to the class of the network pool type (e.g.  
+`haas.ext.network_types.vlan.VLANPool`). HaaS will import this class and 
+initialize `network_pool` to an instance of it.
+
+
+## Porting existing drivers
+
+The `nexus` and `dell` drivers can be each be modified to declare a subclass
+of `Switch`, storing the information that was previously in `haas.cfg`
+(e.g. host, password...) as instance variables/columns.
+
+The `simple_vlan` and `complex_vlan` drivers, are replaced by a VLAN 
+network pool driver, and (for `complex_vlan`) the fact that, with the 
+switch model described above, having multiple switches "just works" --- 
+simply following the links from nics to ports to switches will yield the 
+right result. `simple_vlan` exists primarily as a way to provide the 
+same abstraction as `complex_vlan`, but without the aggregating 
+implementation.
+
+## Incorporating a recursive HaaS network driver
+
+The recursive HaaS network driver could be implemented as two 
+components:
+
+
+* a switch, which talks to the base HaaS API to make changes, and
+* A network pool driver, which allocates networks by creating them on 
+  the base HaaS, and storing their names.
+
+The switch database object would store:
+
+* The API endpoint to the base HaaS
+* The project name (and credentials) to use
+
+Port labels for the recursive HaaS driver would be (node label, nic label)
+pairs for the corresponding objects in the base HaaS.
+
+`apply_networking` would forward calls to base HaaS.
+
+`network_create` and `network_delete` would make the same calls to the 
+base HaaS, and use the base HaaS's network names as network ids.
+
+Note that this proposal does not attempt to tackle the async-related
+questions that this raises; we still need to figure out that design
+problem.
 
 [jti]: http://docs.sqlalchemy.org/en/latest/orm/inheritance.html#joined-table-inheritance
 [hg]: http://mercurial.selenic.com/wiki/UsingExtensions
