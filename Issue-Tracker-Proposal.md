@@ -53,9 +53,10 @@ categories:
 ## Suggestions
 
 * both `discuss first` and `Needs architecture discussion` are intended to at
-  least partially address problem (1). We should merge these into one label,
-  and apply it to every new issue that is opened, removing only when a course
-  of action has been agreed upon by the team.
+  least partially address problem (1). We should have *one* label for this use
+  case. It may make more sense to have an `accepted` label, which we apply only
+  to things we've agreed upon, rather than applying a `discuss` label to
+  everything we haven't necessarily agreed upon (i.e. everything).
 
 * The `easy` label should never be applied to something before the new discuss
   label has been removed (or equivalent workflow has been completed), and
