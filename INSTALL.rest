@@ -1,1 +1,0 @@
-Moved to https://github.com/cci-moc/haas/tree/newdocs, please make further modifications there. Discussion is happening on the mailing list (moc-technical@googlegroups.com).
