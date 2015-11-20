@@ -4,7 +4,7 @@ For additional information, please contact Jason Hennessey at BU.
 
 Papers include:
 
-1. x86 is harmful: [epub](http://blog.invisiblethings.org/papers/2015/x86_harmful.epub), [pdf](http://blog.invisiblethings.org/papers/2015/x86_harmful.pdf)
+1. (12/02/2015 - BU) x86 is harmful: [epub](http://blog.invisiblethings.org/papers/2015/x86_harmful.epub), [pdf](http://blog.invisiblethings.org/papers/2015/x86_harmful.pdf)
 2. ROTI: http://www.cse.psu.edu/~trj1/papers/acsac07.pdf
 3. NetROTI: http://www.cse.psu.edu/~trj1/papers/ieee-sp11-schiffman.pdf
 4. Flicker: https://sparrow.ece.cmu.edu/group/pub/mccune_parno_perrig_reiter_isozaki_eurosys08.pdf
