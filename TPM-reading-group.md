@@ -11,5 +11,6 @@ Sessions include:
 5. Virtual machine verifier: http://www.cse.psu.edu/~trj1/papers/acsac09-schiffman.pdf
 6. Cloud Verifier: http://www.cse.psu.edu/~trj1/papers/ccsw10-schiffman.pdf
 7. SoK: https://sparrow.ece.cmu.edu/group/pub/PaMcPe2010.pdf
+8. PUFs: Physically uncloneable functions. Mayank.
 
 [PRB]: http://www.bu.edu/maps/?id=765
