@@ -32,6 +32,8 @@ method before dispatching to the particular API call. The API call can
 use `require_admin()` and `require_project_access()` as needed to
 implement specific policy.
 
+* *henn* Does this mean that every API call will need to be parsed by the auth backend, then re-parsed by the API call itself?
+
 ## Initial backends
 
 Initially, there will be two backends:
@@ -57,6 +59,8 @@ extensions. Proposal:
 
 * All API calls defined by extensions go somewhere under `/ext`
 * Auth related API calls go under `/ext/auth`.
+
+* *henn* It might make sense to group the API calls by functionality area, since presumably a lot of functionality could be provided by extensions in the future (like keystone auth, various switch-specific things) and it'd be messier to expose all of that to the user. In this case, that could look like `/auth/basic` or in the future `/auth/keystone`.
 
 ## Bootstrapping
 
