@@ -5,19 +5,19 @@ For additional information, please contact Jason Hennessey at BU.
 Sessions include:
 
 1. 12/02/2015 - @ BU, room [PRB365][PRB]. x86 is harmful: [epub](http://blog.invisiblethings.org/papers/2015/x86_harmful.epub), [pdf](http://blog.invisiblethings.org/papers/2015/x86_harmful.pdf)
-2. 12/09/2015 @ NEU, [366 West Village H.][NEU]. Establishing and Sustaining System Integrity via Root of Trust Installation: [pdf](http://www.cse.psu.edu/~trj1/papers/acsac07.pdf)
-3. 12/16/2015 @ BU, room [PRB365][PRB]. NetROTI: [pdf](http://www.cse.psu.edu/~trj1/papers/ieee-sp11-schiffman.pdf)
-4. Flicker: https://sparrow.ece.cmu.edu/group/pub/mccune_parno_perrig_reiter_isozaki_eurosys08.pdf
-5. Virtual machine verifier: http://www.cse.psu.edu/~trj1/papers/acsac09-schiffman.pdf
-6. Cloud Verifier: http://www.cse.psu.edu/~trj1/papers/ccsw10-schiffman.pdf
-7. SoK: https://sparrow.ece.cmu.edu/group/pub/PaMcPe2010.pdf
+1. 12/09/2015 @ NEU, [366 West Village H.][NEU]. Establishing and Sustaining System Integrity via Root of Trust Installation: [pdf](http://www.cse.psu.edu/~trj1/papers/acsac07.pdf)
+1. 12/16/2015 @ BU, room [PRB365][PRB]. Virtual machine verifier ([pdf](http://www.cse.psu.edu/~trj1/papers/acsac09-schiffman.pdf)) (uses NetROTI)
+1. NetROTI ([pdf](http://www.cse.psu.edu/~trj1/papers/ieee-sp11-schiffman.pdf))
+1. Cloud Verifier/Seeding Clouds with Trust Anchors ([pdf](http://www.cse.psu.edu/~trj1/papers/ccsw10-schiffman.pdf))
+1. Flicker ([pdf](http://sparrow.ece.cmu.edu/group/pub/mccune_parno_perrig_reiter_isozaki_eurosys08.pdf))
+ * Uses AMD SVM (similar to Intel TXT) to do Dynamic Root of Trust to run apps in isolated enclaves
+1. SoK ([pdf](https://sparrow.ece.cmu.edu/group/pub/PaMcPe2010.pdf))
 
 [PRB]: http://www.bu.edu/maps/?id=765
 [NEU]: http://www.northeastern.edu/campusmap/map/index.html
 
 # Other possible papers
 
-* Seeding Clouds with Trust Anchors, PSU, 2010, http://joshschiffman.org/pubs/ccsw10.pdf
 * PUFs: Physically uncloneable functions. Mayank can provide some references.
 
 
