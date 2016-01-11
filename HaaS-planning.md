@@ -1,5 +1,3 @@
-since last week
- - updates to trello
 
 v0.2
 
