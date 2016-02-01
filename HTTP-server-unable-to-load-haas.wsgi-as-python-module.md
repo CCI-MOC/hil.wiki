@@ -1,5 +1,3 @@
-# HTTP server unable to load haas.wsgi as python module
-
 ## Symptom:
 After rebooting the HaaS server. 
 Running a HaaS command returns 
