@@ -21,20 +21,20 @@ Every driver can be classified under some type, it is a good idea to group them 
 * `vlan_pool` is an extension that resides under `haas/ext/network_allocator` 
 * `switch` holds drivers each for each type of switch, which is placed under folder `driver`
 
-IPMI is autonomous subsystem that helps to manage and monitor the host independent of host's CPU, Bios (or Firmware) and OS 
+IPMI is autonomous subsystem that helps to manage and monitor the host, independent of host's CPU, Bios (or Firmware) and OS 
 ([[click here|https://en.wikipedia.org/wiki/Intelligent_Platform_Management_Interface]], for details)
 
-Generic name for such functionality is ''out of band management''. We can create a common folder `obm` under which we can add the ipmi driver. 
+Generic name for such functionality is ***out of band management***. We can create a common folder `obm` under which we can add the ipmi driver. 
 
 ```
 cd /haas/haas/ext/
 mkdir obm
 touch __init__.py
 ```
-Under `obm` create a file named `ipmi.py` or any name that makes it is easily indicates its function.
+Under `obm` create a file named `ipmi.py` or any name that easily indicates its function.
 Add your code in that file. 
 
-The code will mostly start with a class_name same as the file name and polymerizing on its superclass `obm`. 
+The code will mostly start with a class_name same as the file name and will be polymorphic on its superclass `obm`. 
 
 Sample Code:
 
@@ -48,10 +48,10 @@ Class Ipmi(Obm):
 <your code here>
 ```
 
-!! Making ~HaaS aware of your driver:
+!! Making HaaS aware of your driver:
 
 So, you have your driver/extension code and you placed at appropriate location in the source tree. 
-This section will explain how ~HaaS can start using it. 
+This section will explain how HaaS can start using it. 
 
 * Add `Obm` (superclass of `Ipmi`)  to `Model.py` :
 
@@ -66,9 +66,9 @@ Class Obm(AnonModel):
         """ doc string for method 2 """
 
 ```
-* Add methods that you want all children of this class to inherit. Exact implementation of which is left for individual driver. 
+* Add methods that you want all children of this class to inherit. Exact implementation of which is left for individual driver. In essence this is similar to the interface class in Java.
 
-*All tables in the ~HaaS database are created using the information from `model.py`. Adding the superclass here ensures that requisite tables are created when an extension is activated using haas.cfg.  
+*All tables in the HaaS database are created using the information from `model.py`. Adding the superclass here ensures that requisite tables are created when an extension is activated using haas.cfg.  
 
 !! Register the driver   
 
@@ -104,11 +104,3 @@ When you wish to activate your driver add the extension in the `haas.cfg` under 
 Test your code, before submitting. :-)
 
  
-
-
-
-
-
-
-
-
