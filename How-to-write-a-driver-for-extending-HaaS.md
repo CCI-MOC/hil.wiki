@@ -48,7 +48,7 @@ Class Ipmi(Obm):
 <your code here>
 ```
 
-!! Making HaaS aware of your driver:
+## Making HaaS aware of your driver:
 
 So, you have your driver/extension code and you placed at appropriate location in the source tree. 
 This section will explain how HaaS can start using it. 
@@ -70,7 +70,7 @@ Class Obm(AnonModel):
 
 *All tables in the HaaS database are created using the information from `model.py`. Adding the superclass here ensures that requisite tables are created when an extension is activated using haas.cfg.  
 
-!! Register the driver   
+## Register the driver   
 
 After we have the requisite interface class ( `Obm` superclass in `model.py` ) and specific implementation of it (like `ipmi.py`), we will also have to register it with ~HaaS. 
 
@@ -92,15 +92,15 @@ def register_drivers():
     build_class_map_for(model.Obm)
 ```
 
-!! Don't forget the users
+## Don't forget the users
 If you driver has methods that users can use, please write appropriate api for them and include it in `api.py` and include its corresponding command line wrappers in `cli.py`.
 
 
-!!Finally
+## Finally
 When you wish to activate your driver add the extension in the `haas.cfg` under section  `[extensions]`
 
 
-!!Wait, one last thing:
+## Wait, one last thing:
 Test your code, before submitting. :-)
 
  
