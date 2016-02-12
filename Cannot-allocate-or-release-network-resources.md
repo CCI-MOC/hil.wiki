@@ -35,7 +35,7 @@ root      8057  0.0  0.0  78000  2248 pts/15   S    11:27   0:00 su haas_user -c
 ```
 If the haas network server fails to start, look here for possible resolution
 [[HaaS network server fails to start]]
-or go back to
+or go back to [[Index | Troubleshooting HaaS]]
 
 
 
