@@ -2,7 +2,9 @@
 While starting the HaaS network server, you may encounter the following error. 
 
 ```
-ERROR: No network allocator registered; make sure your haas.cfg loads an extension which provides the network allocator.
+ERROR: No network allocator registered; 
+make sure your haas.cfg loads an extension 
+which provides the network allocator.
 ```
 ### Cause 1: Indeed no network allocator is registered.
 
