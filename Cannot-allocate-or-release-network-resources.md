@@ -34,6 +34,8 @@ Sample output: (exact output may differ from your environment)
 root      8057  0.0  0.0  78000  2248 pts/15   S    11:27   0:00 su haas_user -c haas serve_networks
 ```
 If the haas network server fails to start, look here for possible resolution
+[[HaaS network server fails to start]]
+or go back to
 
 
 
