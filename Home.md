@@ -4,3 +4,4 @@ Welcome to the haas wiki!
 * [[TPM reading group]]
 * [[Troubleshooting HaaS]]
 * [[For Developers]]
+* [[F.A.Q]]
