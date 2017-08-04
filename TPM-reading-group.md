@@ -11,7 +11,7 @@ Sessions include:
 1. Cloud Verifier/Seeding Clouds with Trust Anchors ([pdf](http://www.cse.psu.edu/~trj1/papers/ccsw10-schiffman.pdf))
 1. Flicker ([pdf](http://sparrow.ece.cmu.edu/group/pub/mccune_parno_perrig_reiter_isozaki_eurosys08.pdf))
  * Uses AMD SVM (similar to Intel TXT) to do Dynamic Root of Trust to run apps in isolated enclaves
-1. Bootstrapping Trust in Commodity Computers ([pdf](https://oaklandsok.github.io/papers/parno2010.pdf))
+1. Bootstrapping Trust in Commodity Computers (SoK, 2010) ([pdf](https://oaklandsok.github.io/papers/parno2010.pdf))
 
 [PRB]: http://www.bu.edu/maps/?id=765
 [NEU]: http://www.northeastern.edu/campusmap/map/index.html
